@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio copy and links live in `src/content/portfolio.ts`; components read from it and hold no copy of their own. Why: the owner edits content in one place.
+- A link with `url: null` renders through `PlaceholderLink` as a "coming soon" control. Why: no invented URLs ship.
+- Page sections are in `src/components/portfolio/`, shared motion primitives (Reveal, MaskText, Magnetic, Tilt, Marquee) in `motion.tsx`. Why: one motion vocabulary across sections.
+- The 3D orb (`orb.tsx`) is loaded with `React.lazy` inside `<ClientOnly>` and uses hex colours mirroring the CSS tokens. Why: Three.js is browser-only and cannot read oklch tokens.
+- Contact messages are saved by the `submitContact` server function with server credentials; the table has no visitor-facing policies. Why: visitors may write but never read submissions.
