@@ -154,7 +154,7 @@ export function Contact() {
     <section id="contact" className="relative overflow-hidden border-t border-border py-28 lg:py-44">
       <div aria-hidden="true" className="absolute -bottom-[30%] left-1/2 size-[70vw] -translate-x-1/2 animate-drift rounded-full bg-[radial-gradient(circle,var(--primary),transparent_60%)] opacity-[0.09] blur-3xl" />
       <div className="shell relative">
-        <SectionHeading index="06" label="Contact" title={contact.heading} />
+        <SectionHeading index="05" label="Contact" title={contact.heading} />
 
         <div className="mt-16 grid gap-16 lg:mt-24 lg:grid-cols-12 lg:gap-12">
           <Reveal className="space-y-10 lg:col-span-5">

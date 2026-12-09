@@ -16,7 +16,7 @@ const links = [
 ] as const;
 
 // Sections without their own nav entry light up the nearest one.
-const sectionToLink: Record<string, string> = { playground: "work", more: "experience" };
+const sectionToLink: Record<string, string> = { more: "experience" };
 
 export function Nav() {
   const [active, setActive] = useState("");

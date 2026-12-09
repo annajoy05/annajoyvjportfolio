@@ -80,23 +80,6 @@ export const projects: Project[] = [
   },
 ];
 
-export type ConceptKind = "mobile" | "dashboard" | "landing" | "experimental" | "type" | "prototype";
-
-export const concepts: { kind: ConceptKind; title: string; note: string }[] = [
-  { kind: "mobile", title: "Mobile application", note: "App screens and flows" },
-  { kind: "dashboard", title: "Web dashboard", note: "Data-dense layouts" },
-  { kind: "landing", title: "Landing page", note: "Story-led marketing pages" },
-  { kind: "experimental", title: "Experimental interface", note: "Motion and form studies" },
-  { kind: "type", title: "Typography & colour", note: "Type pairings and palettes" },
-  { kind: "prototype", title: "Interactive prototype", note: "Clickable flows" },
-];
-
-export const designPlatforms: { name: string; note: string; url: string | null }[] = [
-  { name: "Behance", note: "Case studies", url: null },
-  { name: "Figma", note: "Files & prototypes", url: null },
-  { name: "Dribbble", note: "Shots & explorations", url: null },
-];
-
 export const skillGroups: { id: string; title: string; skills: string[] }[] = [
   {
     id: "development",

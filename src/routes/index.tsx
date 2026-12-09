@@ -6,7 +6,6 @@ import { Cursor } from "@/components/portfolio/cursor";
 import { EducationAndActivities, Experience } from "@/components/portfolio/experience";
 import { Hero } from "@/components/portfolio/hero";
 import { Nav } from "@/components/portfolio/nav";
-import { Playground } from "@/components/portfolio/playground";
 import { Projects } from "@/components/portfolio/projects";
 import { Skills } from "@/components/portfolio/skills";
 import { SmoothScroll } from "@/components/portfolio/smooth-scroll";
@@ -54,7 +53,6 @@ function Index() {
         <Hero />
         <About />
         <Projects />
-        <Playground />
         <Skills />
         <Experience />
         <EducationAndActivities />

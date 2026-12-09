@@ -14,7 +14,7 @@ export function Experience() {
   return (
     <section id="experience" className="relative py-28 lg:py-44">
       <div className="shell">
-        <SectionHeading index="05" label="Experience & leadership" title="WHERE I'VE BEEN." />
+        <SectionHeading index="04" label="Experience & leadership" title="WHERE I'VE BEEN." />
 
         <ol ref={ref} className="relative mt-16 lg:mt-24 lg:ml-[16.666%]">
           <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-0 w-px bg-border" />

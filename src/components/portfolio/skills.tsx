@@ -79,7 +79,7 @@ export function Skills() {
   return (
     <section id="skills" className="relative py-28 lg:py-44">
       <div className="shell">
-        <SectionHeading index="04" label="Skills" title="MY CREATIVE TOOLKIT." />
+        <SectionHeading index="03" label="Skills" title="MY CREATIVE TOOLKIT." />
 
         <div className="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:items-center">
           <ul className="lg:col-span-6">
