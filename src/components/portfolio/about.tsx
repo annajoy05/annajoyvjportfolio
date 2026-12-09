@@ -3,7 +3,7 @@ import { useRef } from "react";
 
 import { about, profile } from "@/content/portfolio";
 
-import { Reveal, SectionHeading, Tilt } from "./motion";
+import { Reveal, SectionHeading } from "./motion";
 
 function Word({
   children,
@@ -31,7 +31,7 @@ function ScrollText({ paragraphs }: { paragraphs: string[] }) {
           key={pi}
           className={
             pi === 0
-              ? "text-2xl leading-[1.35] sm:text-3xl lg:text-[2.1rem]"
+              ? "text-2xl leading-[1.3] sm:text-4xl lg:text-5xl"
               : "text-lg leading-relaxed sm:text-xl"
           }
         >
@@ -39,7 +39,11 @@ function ScrollText({ paragraphs }: { paragraphs: string[] }) {
             const start = seen / total;
             seen += 1;
             return (
-              <Word key={wi} progress={scrollYProgress} range={[start, Math.min(1, start + 4 / total)]}>
+              <Word
+                key={wi}
+                progress={scrollYProgress}
+                range={[start, Math.min(1, start + 4 / total)]}
+              >
                 {word}
               </Word>
             );
@@ -50,85 +54,50 @@ function ScrollText({ paragraphs }: { paragraphs: string[] }) {
   );
 }
 
-const labelSpots = [
-  "left-[-3%] top-[8%] lg:left-[-6%]",
-  "right-[-3%] top-[26%] lg:right-[-8%]",
-  "left-[-3%] bottom-[24%] lg:left-[-10%]",
-  "right-[-3%] bottom-[7%] lg:right-[-4%]",
-];
-
 export function About() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const frameY = useTransform(scrollYProgress, [0, 1], [60, -60]);
-
   return (
-    <section id="about" ref={ref} className="relative py-28 lg:py-44">
+    <section id="about" className="relative py-28 lg:py-44">
       <div className="shell">
         <SectionHeading index="01" label="About" title={about.heading} />
 
-        <div className="mt-16 grid gap-16 lg:mt-24 lg:grid-cols-12 lg:gap-10">
-          <motion.div className="relative mx-auto w-full max-w-sm self-start lg:col-span-5 lg:mx-0 lg:max-w-md" style={{ y: frameY }}>
-            <Tilt className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border bg-surface">
-                {profile.portrait ? (
-                  <img
-                    src={profile.portrait}
-                    alt={`Portrait of ${profile.name}`}
-                    loading="lazy"
-                    width={800}
-                    height={1000}
-                    className="size-full object-cover"
-                  />
-                ) : (
-                  <div className="relative flex size-full flex-col items-center justify-center">
-                    <div className="grid-lines absolute inset-0 opacity-50" />
-                    <div className="absolute -bottom-1/4 left-1/2 size-[90%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--violet),transparent_65%)] opacity-40 blur-2xl" />
-                    <span className="text-outline relative font-display text-[11rem] leading-none">AJ</span>
-                    <span className="relative mt-4 rounded-full border border-dashed border-border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                      Portrait placeholder
-                    </span>
-                  </div>
-                )}
-                <span className="absolute left-4 top-4 size-4 border-l border-t border-primary" />
-                <span className="absolute right-4 top-4 size-4 border-r border-t border-primary" />
-                <span className="absolute bottom-4 left-4 size-4 border-b border-l border-primary" />
-                <span className="absolute bottom-4 right-4 size-4 border-b border-r border-primary" />
-              </div>
-            </Tilt>
-
-            <ul aria-label="In a few words">
-              {about.labels.map((label, i) => (
-                <motion.li
-                  key={label}
-                  className={`absolute ${labelSpots[i % labelSpots.length] ?? ""}`}
-                  initial={{ opacity: 0, scale: 0.7 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ type: "spring", stiffness: 200, damping: 16, delay: 0.3 + i * 0.12 }}
+        <div className="mt-16 grid gap-14 lg:mt-24 lg:grid-cols-12 lg:gap-10">
+          <ul
+            aria-label="In a few words"
+            className="flex flex-wrap content-start gap-x-4 gap-y-6 lg:col-span-4 lg:flex-col lg:items-start"
+          >
+            {about.labels.map((label, i) => (
+              <motion.li
+                key={label}
+                initial={{ opacity: 0, scale: 0.7 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 200, damping: 16, delay: 0.2 + i * 0.12 }}
+              >
+                <span
+                  className={`glass block animate-float rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-widest ${
+                    i % 2 ? "text-foreground" : "text-primary"
+                  }`}
+                  style={{ animationDelay: `${i * -1.7}s` }}
                 >
-                  <span
-                    className={`glass block animate-float rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-widest ${
-                      i % 2 ? "text-foreground" : "text-primary"
-                    }`}
-                    style={{ animationDelay: `${i * -1.7}s` }}
-                  >
-                    {label}
-                  </span>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
+                  {label}
+                </span>
+              </motion.li>
+            ))}
+          </ul>
 
-          <div className="lg:col-span-6 lg:col-start-7 lg:pt-10">
+          <div className="lg:col-span-8">
             <ScrollText paragraphs={about.paragraphs} />
             <Reveal className="mt-12 flex flex-wrap gap-x-12 gap-y-6 border-t border-border pt-8">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Based in</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+                  Based in
+                </p>
                 <p className="mt-2 text-lg">{profile.location}</p>
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Studying</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+                  Studying
+                </p>
                 <p className="mt-2 text-lg">Computer Science Engineering</p>
               </div>
             </Reveal>

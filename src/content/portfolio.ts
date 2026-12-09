@@ -4,7 +4,6 @@
  */
 
 import cutoutAsset from "@/assets/anna-cutout.webp.asset.json";
-import portraitAsset from "@/assets/anna-portrait.jpeg.asset.json";
 
 export const profile = {
   name: "Anna Joy V J",
@@ -23,16 +22,14 @@ export const profile = {
   status: "Open to collaborations",
   email: "axna46@gmail.com",
   location: "Aluva, Ernakulam, Kerala, India",
-  /** Set to null to show the portrait placeholder instead. */
-  portrait: portraitAsset.url as string | null,
   /** Background-removed photo that stands in front of the name at the top. Null hides it. */
   cutout: cutoutAsset.url as string | null,
 };
 
 export const about = {
   heading: "A LITTLE ABOUT ME",
+  /** Keep this different from `profile.intro`, which sits under the name at the top. */
   paragraphs: [
-    "I'm Anna Joy V J, a Computer Science Engineering student passionate about combining creativity with technology. I enjoy transforming ideas into meaningful digital experiences through UI/UX design, web development, Python programming, and AI-powered solutions.",
     "I love experimenting with interfaces, solving real-world problems, exploring emerging technologies, and building things that make everyday life easier.",
   ],
   labels: ["Creative Thinker", "Problem Solver", "Tech Explorer", "Constant Learner"],
