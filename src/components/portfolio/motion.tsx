@@ -1,5 +1,12 @@
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import type { PointerEvent, ReactNode } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useRef, type PointerEvent, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -77,8 +84,22 @@ export function SectionHeading({
   title: string;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const titleX = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const ghostY = useTransform(scrollYProgress, [0, 1], [110, -110]);
+
   return (
-    <div className={className}>
+    <div ref={ref} className={cn("relative", className)}>
+      {/* Oversized outlined section number drifting behind the heading */}
+      <motion.span
+        aria-hidden="true"
+        className="text-outline pointer-events-none absolute -top-[0.3em] right-0 -z-10 select-none font-display text-[clamp(7rem,24vw,22rem)] leading-none opacity-20"
+        style={reduced ? {} : { y: ghostY }}
+      >
+        {index}
+      </motion.span>
       <Reveal y={12}>
         <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
           <span className="text-primary">{index}</span>
@@ -86,9 +107,12 @@ export function SectionHeading({
           {label}
         </p>
       </Reveal>
-      <h2 className="font-display text-[clamp(3rem,9.5vw,9rem)] uppercase leading-[0.92] tracking-tight">
+      <motion.h2
+        className="font-display text-[clamp(3rem,9.5vw,9rem)] uppercase leading-[0.92] tracking-tight"
+        style={reduced ? {} : { x: titleX }}
+      >
         <MaskText text={title} />
-      </h2>
+      </motion.h2>
     </div>
   );
 }

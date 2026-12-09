@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { About } from "@/components/portfolio/about";
+import { ScrollBackdrop, ScrollProgress, VelocityBand } from "@/components/portfolio/ambient";
 import { Contact, Footer } from "@/components/portfolio/contact";
 import { Cursor } from "@/components/portfolio/cursor";
 import { EducationAndActivities, Experience } from "@/components/portfolio/experience";
@@ -9,6 +10,7 @@ import { Nav } from "@/components/portfolio/nav";
 import { Projects } from "@/components/portfolio/projects";
 import { Skills } from "@/components/portfolio/skills";
 import { SmoothScroll } from "@/components/portfolio/smooth-scroll";
+import { projects, skillGroups } from "@/content/portfolio";
 
 const title = "Anna Joy V J | Creative Designer, UI/UX Designer & Python Developer";
 const description =
@@ -30,6 +32,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Words for the moving bands come from the content file, so they follow its edits.
+const projectWords = projects.map((p) => p.title);
+const skillWords = skillGroups.flatMap((g) => g.skills.slice(0, 1));
+
 function Index() {
   return (
     <>
@@ -38,9 +44,13 @@ function Index() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[90] flex animate-curtain items-center justify-center bg-primary"
       >
-        <span className="font-display text-7xl uppercase text-primary-foreground sm:text-9xl">AJ</span>
+        <span className="font-display text-7xl uppercase text-primary-foreground sm:text-9xl">
+          AJ
+        </span>
       </div>
       <SmoothScroll />
+      <ScrollProgress />
+      <ScrollBackdrop />
       <Cursor />
       <a
         href="#about"
@@ -49,16 +59,20 @@ function Index() {
         Skip to content
       </a>
       <Nav />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
+        <VelocityBand items={projectWords} />
         <Projects />
         <Skills />
+        <VelocityBand items={skillWords} reverse />
         <Experience />
         <EducationAndActivities />
         <Contact />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </>
   );
 }
