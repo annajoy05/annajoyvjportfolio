@@ -21,10 +21,7 @@ function Roles() {
 
   useEffect(() => {
     if (!running) return;
-    const id = window.setInterval(
-      () => setIndex((i) => (i + 1) % profile.roles.length),
-      2200,
-    );
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % profile.roles.length), 2200);
     return () => window.clearInterval(id);
   }, [running]);
 
@@ -102,34 +99,57 @@ export function Hero() {
         className="shell relative z-10 flex flex-1 flex-col justify-end pb-10 pt-32 lg:pb-14"
         style={{ y: textY }}
       >
-        <h1
-          aria-label={profile.heroLines.join(" ")}
-          className="font-display text-[clamp(4.2rem,15.5vw,15.5rem)] uppercase leading-[0.86] tracking-tight"
-        >
-          {profile.heroLines.map((line, li) => (
-            <span key={line} aria-hidden="true" className="-my-[0.06em] block overflow-hidden py-[0.06em]">
-              {Array.from(line).map((ch, ci) => (
-                <motion.span
-                  key={`${ch}-${ci}`}
-                  className={
-                    li === 1 && ch === "."
-                      ? "inline-block text-primary"
-                      : "inline-block whitespace-pre"
-                  }
-                  initial={{ y: "110%" }}
-                  animate={{ y: "0%" }}
-                  transition={{
-                    duration: 1,
-                    ease: EASE,
-                    delay: INTRO + li * 0.14 + ci * 0.035,
-                  }}
-                >
-                  {ch}
-                </motion.span>
-              ))}
-            </span>
-          ))}
-        </h1>
+        <div className="flex items-end gap-[0.2em] font-display text-[clamp(2.5rem,14vw,14rem)] leading-[0.86]">
+          {profile.portrait ? (
+            <motion.div
+              className="relative mb-[0.05em] aspect-[4/5] h-[1.2em] shrink-0 overflow-hidden rounded-[0.16em] border border-border bg-surface"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, ease: EASE, delay: INTRO }}
+            >
+              <img
+                src={profile.portrait}
+                alt={`Portrait of ${profile.name}`}
+                width={480}
+                height={600}
+                fetchPriority="high"
+                className="size-full origin-[50%_50%] scale-[1.9] object-cover"
+              />
+            </motion.div>
+          ) : null}
+          <h1
+            aria-label={profile.heroLines.join(" ")}
+            className="whitespace-nowrap uppercase tracking-tight"
+          >
+            {profile.heroLines.map((line, li) => (
+              <span
+                key={line}
+                aria-hidden="true"
+                className="-my-[0.06em] block overflow-hidden py-[0.06em]"
+              >
+                {Array.from(line).map((ch, ci) => (
+                  <motion.span
+                    key={`${ch}-${ci}`}
+                    className={
+                      li === 1 && ch === "."
+                        ? "inline-block text-primary"
+                        : "inline-block whitespace-pre"
+                    }
+                    initial={{ y: "110%" }}
+                    animate={{ y: "0%" }}
+                    transition={{
+                      duration: 1,
+                      ease: EASE,
+                      delay: INTRO + li * 0.14 + ci * 0.035,
+                    }}
+                  >
+                    {ch}
+                  </motion.span>
+                ))}
+              </span>
+            ))}
+          </h1>
+        </div>
 
         <motion.div
           className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
@@ -183,7 +203,13 @@ export function Hero() {
         <Marquee duration={36}>
           {profile.roles.concat(profile.roles).map((role, i) => (
             <span key={`${role}-${i}`} className="flex items-center gap-8 px-4">
-              <span className={i % 2 ? "font-serif text-2xl italic" : "font-display text-2xl uppercase tracking-wide"}>
+              <span
+                className={
+                  i % 2
+                    ? "font-serif text-2xl italic"
+                    : "font-display text-2xl uppercase tracking-wide"
+                }
+              >
                 {role}
               </span>
               <span className="size-2 rotate-45 bg-primary" />

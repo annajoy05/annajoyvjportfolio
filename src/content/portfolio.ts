@@ -7,7 +7,7 @@ import portraitAsset from "@/assets/anna-portrait.jpeg.asset.json";
 
 export const profile = {
   name: "Anna Joy V J",
-  heroLines: ["ANNA JOY", "V J"],
+  heroLines: ["ANNA JOY V J"],
   tagline: "I turn questions into discoveries and discoveries into solutions",
   roles: [
     "Creative Designer",
