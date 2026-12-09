@@ -10,6 +10,9 @@ export const profile = {
   name: "Anna Joy V J",
   heroLines: ["ANNA JOY V J"],
   tagline: "I turn questions into discoveries and discoveries into solutions",
+  /** Brief description shown under the name at the top. */
+  intro:
+    "A Computer Science Engineering student passionate about combining creativity with technology, through UI/UX design, web development, Python programming, and AI-powered solutions.",
   roles: [
     "Creative Designer",
     "UI/UX Designer",

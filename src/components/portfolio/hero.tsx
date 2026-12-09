@@ -12,8 +12,6 @@ const Orb = lazy(() => import("./orb"));
 
 // Starts after the intro curtain lifts.
 const INTRO = 1.05;
-// Vertical position of the name inside the stage: chest height of the cut-out photo.
-const NAME_TOP = "top-[56%]";
 
 function Roles() {
   const reduced = useReducedMotion();
@@ -79,32 +77,50 @@ export function Hero() {
         <div className="grain absolute inset-0" />
       </div>
 
-      {/* Orb */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute left-1/2 top-[8%] aspect-square w-[110vw] -translate-x-1/2 sm:w-[72vw] lg:top-[46%] lg:w-[min(52vw,760px)] lg:-translate-y-1/2"
-        style={{ y: orbY, scale: orbScale }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.6, delay: INTRO - 0.2 }}
-      >
-        <div className="absolute inset-[22%] rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--primary),var(--violet)_55%,transparent_72%)] opacity-30 blur-3xl" />
-        <ClientOnly fallback={null}>
-          <Suspense fallback={null}>
-            <Orb />
-          </Suspense>
-        </ClientOnly>
-      </motion.div>
+      <div className="shell relative z-10 grid flex-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+        {/* Cut-out photo, left */}
+        <div className="relative min-h-[46svh] pt-20 lg:min-h-0">
+          <motion.div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[52%] aspect-square w-[min(120%,640px)] -translate-x-1/2 -translate-y-1/2"
+            style={{ y: orbY, scale: orbScale }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.6, delay: INTRO - 0.2 }}
+          >
+            <div className="absolute inset-[22%] rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--primary),var(--violet)_55%,transparent_72%)] opacity-30 blur-3xl" />
+            <ClientOnly fallback={null}>
+              <Suspense fallback={null}>
+                <Orb />
+              </Suspense>
+            </ClientOnly>
+          </motion.div>
 
-      <div className="relative z-10 flex flex-1 flex-col">
-        {/* Name with the cut-out photo standing in front of it */}
+          {profile.cutout ? (
+            <motion.img
+              src={profile.cutout}
+              alt={`Portrait of ${profile.name}`}
+              width={535}
+              height={817}
+              fetchPriority="high"
+              draggable={false}
+              className="absolute bottom-0 left-1/2 h-[88%] w-auto max-w-none -translate-x-1/2 select-none grayscale contrast-110 drop-shadow-[0_0_60px_color-mix(in_oklab,var(--violet)_45%,transparent)] lg:h-[84%]"
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.1, ease: EASE, delay: INTRO + 0.35 }}
+            />
+          ) : null}
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-background to-transparent lg:hidden" />
+        </div>
+
+        {/* Name and description, right */}
         <motion.div
-          className="relative min-h-[60svh] flex-1 font-display text-[clamp(2.5rem,16vw,17rem)] leading-[0.86]"
+          className="@container flex flex-col justify-center pb-10 pt-4 lg:pb-14 lg:pt-28"
           style={{ y: textY }}
         >
           <h1
             aria-label={profile.heroLines.join(" ")}
-            className={`absolute inset-x-0 ${NAME_TOP} -translate-y-1/2 whitespace-nowrap text-center uppercase tracking-tight`}
+            className="whitespace-nowrap font-display text-[20.4cqw] uppercase leading-[0.86] tracking-tight"
           >
             {profile.heroLines.map((line, li) => (
               <span
@@ -131,87 +147,51 @@ export function Hero() {
             ))}
           </h1>
 
-          {profile.cutout ? (
-            <>
-              <motion.img
-                src={profile.cutout}
-                alt={`Portrait of ${profile.name}`}
-                width={535}
-                height={817}
-                fetchPriority="high"
-                draggable={false}
-                className="absolute bottom-0 left-1/2 h-[84%] w-auto max-w-none -translate-x-1/2 select-none grayscale contrast-110 drop-shadow-[0_0_60px_color-mix(in_oklab,var(--violet)_45%,transparent)]"
-                initial={{ opacity: 0, y: 60 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.1, ease: EASE, delay: INTRO + 0.35 }}
-              />
-              {/* The name again as an outline, shown only where the photo covers it. */}
-              <motion.div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 [mask-position:bottom_center] [mask-repeat:no-repeat] [mask-size:auto_84%]"
-                style={{ maskImage: `url("${profile.cutout}")` }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: INTRO + 1.2 }}
-              >
-                <div
-                  className={`text-outline-strong absolute inset-x-0 ${NAME_TOP} -translate-y-1/2 whitespace-nowrap text-center uppercase tracking-tight`}
-                >
-                  {profile.heroLines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            </>
-          ) : null}
-
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-background to-transparent lg:hidden" />
-        </motion.div>
-
-        {/* Copy */}
-        <motion.div
-          className="shell pointer-events-none relative grid gap-8 pb-10 pt-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pb-12 [&>*]:pointer-events-auto"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: INTRO + 0.6 }}
-        >
-          <div className="max-w-xl space-y-6 lg:max-w-[17rem] xl:max-w-xs">
-            <p className="text-balance text-xl leading-snug text-foreground/90 sm:text-2xl lg:text-xl">
-              {profile.tagline}
-            </p>
+          <motion.div
+            className="mt-7 space-y-6 lg:mt-9"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: INTRO + 0.6 }}
+          >
+            <div className="max-w-xl space-y-4">
+              <p className="text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+                {profile.intro}
+              </p>
+              <p className="text-balance font-serif text-xl italic leading-snug text-foreground/90 sm:text-2xl">
+                {profile.tagline}
+              </p>
+            </div>
             <Roles />
-          </div>
 
-          <div className="flex flex-wrap items-center gap-4 lg:flex-col lg:items-end">
-            <Magnetic>
-              <a
-                href="#work"
-                className="group inline-flex items-center gap-3 rounded-full bg-primary py-2 pl-7 pr-2 text-sm font-semibold uppercase tracking-wider text-primary-foreground"
-              >
-                Explore My Work
-                <span className="flex size-10 items-center justify-center rounded-full bg-primary-foreground text-primary transition-transform duration-500 group-hover:rotate-45">
-                  <ArrowUpRight className="size-4" />
-                </span>
-              </a>
-            </Magnetic>
-            <Magnetic>
-              <a
-                href="#contact"
-                className="glass inline-flex h-14 items-center rounded-full px-7 text-sm font-semibold uppercase tracking-wider transition-colors duration-300 hover:border-primary hover:text-primary"
-              >
-                Let's Connect
-              </a>
-            </Magnetic>
-          </div>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Magnetic>
+                <a
+                  href="#work"
+                  className="group inline-flex items-center gap-3 rounded-full bg-primary py-2 pl-7 pr-2 text-sm font-semibold uppercase tracking-wider text-primary-foreground"
+                >
+                  Explore My Work
+                  <span className="flex size-10 items-center justify-center rounded-full bg-primary-foreground text-primary transition-transform duration-500 group-hover:rotate-45">
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href="#contact"
+                  className="glass inline-flex h-14 items-center rounded-full px-7 text-sm font-semibold uppercase tracking-wider transition-colors duration-300 hover:border-primary hover:text-primary"
+                >
+                  Let's Connect
+                </a>
+              </Magnetic>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
 
       {/* Scroll cue */}
       <a
         href="#about"
-        className="absolute right-10 top-[30%] z-10 hidden -translate-y-1/2 flex-col items-center gap-4 font-mono text-[10px] uppercase tracking-[0.35em] text-muted-foreground transition-colors hover:text-primary xl:flex"
+        className="absolute right-3 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 font-mono text-[10px] uppercase tracking-[0.35em] text-muted-foreground transition-colors hover:text-primary xl:flex"
       >
         <span className="[writing-mode:vertical-rl]">Scroll down</span>
         <span className="block h-16 w-px animate-scroll-line bg-primary" />
