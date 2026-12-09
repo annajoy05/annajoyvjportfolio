@@ -3,11 +3,12 @@
  * A `url` of null renders as a "coming soon" placeholder: paste a real link to activate it.
  */
 
+import portraitAsset from "@/assets/anna-portrait.jpeg.asset.json";
+
 export const profile = {
-  name: "Anna Joy VJ",
-  shortName: "Anna Joy",
-  heroLines: ["HEY, I'M", "ANNA JOY."],
-  tagline: "I design experiences, build digital products, and experiment with technology.",
+  name: "Anna Joy V J",
+  heroLines: ["ANNA JOY", "V J"],
+  tagline: "I turn questions into discoveries and discoveries into solutions",
   roles: [
     "Creative Designer",
     "UI/UX Designer",
@@ -18,14 +19,14 @@ export const profile = {
   status: "Open to collaborations",
   email: "axna46@gmail.com",
   location: "Aluva, Ernakulam, Kerala, India",
-  /** Import an image and set it here to replace the portrait placeholder. */
-  portrait: null as string | null,
+  /** Set to null to show the portrait placeholder instead. */
+  portrait: portraitAsset.url as string | null,
 };
 
 export const about = {
   heading: "A LITTLE ABOUT ME",
   paragraphs: [
-    "I'm Anna Joy VJ, a Computer Science Engineering student passionate about combining creativity with technology. I enjoy transforming ideas into meaningful digital experiences through UI/UX design, web development, Python programming, and AI-powered solutions.",
+    "I'm Anna Joy V J, a Computer Science Engineering student passionate about combining creativity with technology. I enjoy transforming ideas into meaningful digital experiences through UI/UX design, web development, Python programming, and AI-powered solutions.",
     "I love experimenting with interfaces, solving real-world problems, exploring emerging technologies, and building things that make everyday life easier.",
   ],
   labels: ["Creative Thinker", "Problem Solver", "Tech Explorer", "Constant Learner"],

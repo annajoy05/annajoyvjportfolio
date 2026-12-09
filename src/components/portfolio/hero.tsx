@@ -139,9 +139,7 @@ export function Hero() {
         >
           <div className="max-w-xl space-y-6">
             <p className="text-balance text-xl leading-snug text-foreground/90 sm:text-2xl">
-              I <em className="font-serif text-[1.15em] text-primary">design</em> experiences,{" "}
-              <em className="font-serif text-[1.15em] text-primary">build</em> digital products, and{" "}
-              <em className="font-serif text-[1.15em] text-primary">experiment</em> with technology.
+              {profile.tagline}
             </p>
             <Roles />
           </div>

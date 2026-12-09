@@ -11,9 +11,9 @@ import { Projects } from "@/components/portfolio/projects";
 import { Skills } from "@/components/portfolio/skills";
 import { SmoothScroll } from "@/components/portfolio/smooth-scroll";
 
-const title = "Anna Joy VJ | Creative Designer, UI/UX Designer & Python Developer";
+const title = "Anna Joy V J | Creative Designer, UI/UX Designer & Python Developer";
 const description =
-  "Portfolio of Anna Joy VJ, a Computer Science Engineering student who designs experiences, builds digital products and experiments with AI.";
+  "Portfolio of Anna Joy V J, a Computer Science Engineering student who designs experiences, builds digital products and experiments with AI.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).

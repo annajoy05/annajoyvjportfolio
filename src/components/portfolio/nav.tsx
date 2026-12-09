@@ -40,20 +40,7 @@ export function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="shell flex items-center justify-between py-4">
-        <a
-          href="#top"
-          aria-label={`${profile.shortName}, back to top`}
-          className="flex items-center gap-2.5"
-        >
-          <span className="flex size-9 items-center justify-center rounded-full bg-primary font-display text-base text-primary-foreground">
-            AJ
-          </span>
-          <span className="hidden font-mono text-xs uppercase tracking-[0.25em] sm:block">
-            {profile.shortName}
-          </span>
-        </a>
-
+      <div className="shell flex items-center justify-end py-4 md:justify-between">
         <nav aria-label="Main" className="glass hidden rounded-full p-1.5 md:block">
           <ul className="flex items-center">
             {links.map((link) => {
