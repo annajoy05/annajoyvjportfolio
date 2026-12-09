@@ -3,6 +3,7 @@
  * A `url` of null renders as a "coming soon" placeholder: paste a real link to activate it.
  */
 
+import cutoutAsset from "@/assets/anna-cutout.webp.asset.json";
 import portraitAsset from "@/assets/anna-portrait.jpeg.asset.json";
 
 export const profile = {
@@ -21,6 +22,8 @@ export const profile = {
   location: "Aluva, Ernakulam, Kerala, India",
   /** Set to null to show the portrait placeholder instead. */
   portrait: portraitAsset.url as string | null,
+  /** Background-removed photo that stands in front of the name at the top. Null hides it. */
+  cutout: cutoutAsset.url as string | null,
 };
 
 export const about = {

@@ -12,6 +12,8 @@ const Orb = lazy(() => import("./orb"));
 
 // Starts after the intro curtain lifts.
 const INTRO = 1.05;
+// Vertical position of the name inside the stage: chest height of the cut-out photo.
+const NAME_TOP = "top-[56%]";
 
 function Roles() {
   const reduced = useReducedMotion();
@@ -80,7 +82,7 @@ export function Hero() {
       {/* Orb */}
       <motion.div
         aria-hidden="true"
-        className="absolute right-[-28%] top-[6%] aspect-square w-[118vw] sm:right-[-14%] sm:w-[80vw] lg:right-[-6%] lg:top-1/2 lg:w-[min(62vw,900px)] lg:-translate-y-1/2"
+        className="absolute left-1/2 top-[8%] aspect-square w-[110vw] -translate-x-1/2 sm:w-[72vw] lg:top-[46%] lg:w-[min(52vw,760px)] lg:-translate-y-1/2"
         style={{ y: orbY, scale: orbScale }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -94,32 +96,15 @@ export function Hero() {
         </ClientOnly>
       </motion.div>
 
-      {/* Copy */}
-      <motion.div
-        className="shell relative z-10 flex flex-1 flex-col justify-end pb-10 pt-32 lg:pb-14"
-        style={{ y: textY }}
-      >
-        <div className="flex items-end gap-[0.2em] font-display text-[clamp(2.5rem,14vw,14rem)] leading-[0.86]">
-          {profile.portrait ? (
-            <motion.div
-              className="relative mb-[0.05em] aspect-[4/5] h-[1.2em] shrink-0 overflow-hidden rounded-[0.16em] border border-border bg-surface"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, ease: EASE, delay: INTRO }}
-            >
-              <img
-                src={profile.portrait}
-                alt={`Portrait of ${profile.name}`}
-                width={480}
-                height={600}
-                fetchPriority="high"
-                className="size-full origin-[50%_50%] scale-[1.9] object-cover"
-              />
-            </motion.div>
-          ) : null}
+      <div className="relative z-10 flex flex-1 flex-col">
+        {/* Name with the cut-out photo standing in front of it */}
+        <motion.div
+          className="relative min-h-[60svh] flex-1 font-display text-[clamp(2.5rem,16vw,17rem)] leading-[0.86]"
+          style={{ y: textY }}
+        >
           <h1
             aria-label={profile.heroLines.join(" ")}
-            className="whitespace-nowrap uppercase tracking-tight"
+            className={`absolute inset-x-0 ${NAME_TOP} -translate-y-1/2 whitespace-nowrap text-center uppercase tracking-tight`}
           >
             {profile.heroLines.map((line, li) => (
               <span
@@ -130,11 +115,7 @@ export function Hero() {
                 {Array.from(line).map((ch, ci) => (
                   <motion.span
                     key={`${ch}-${ci}`}
-                    className={
-                      li === 1 && ch === "."
-                        ? "inline-block text-primary"
-                        : "inline-block whitespace-pre"
-                    }
+                    className="inline-block whitespace-pre"
                     initial={{ y: "110%" }}
                     animate={{ y: "0%" }}
                     transition={{
@@ -149,22 +130,61 @@ export function Hero() {
               </span>
             ))}
           </h1>
-        </div>
 
+          {profile.cutout ? (
+            <>
+              <motion.img
+                src={profile.cutout}
+                alt={`Portrait of ${profile.name}`}
+                width={535}
+                height={817}
+                fetchPriority="high"
+                draggable={false}
+                className="absolute bottom-0 left-1/2 h-[84%] w-auto max-w-none -translate-x-1/2 select-none grayscale contrast-110 drop-shadow-[0_0_60px_color-mix(in_oklab,var(--violet)_45%,transparent)]"
+                initial={{ opacity: 0, y: 60 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.1, ease: EASE, delay: INTRO + 0.35 }}
+              />
+              {/* The name again as an outline, shown only where the photo covers it. */}
+              <motion.div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 [mask-position:bottom_center] [mask-repeat:no-repeat] [mask-size:auto_84%]"
+                style={{ maskImage: `url("${profile.cutout}")` }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: INTRO + 1.2 }}
+              >
+                <div
+                  className={`text-outline-strong absolute inset-x-0 ${NAME_TOP} -translate-y-1/2 whitespace-nowrap text-center uppercase tracking-tight`}
+                >
+                  {profile.heroLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            </>
+          ) : null}
+
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-background to-transparent lg:hidden" />
+        </motion.div>
+
+        {/* Copy */}
         <motion.div
-          className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
+          className="shell pointer-events-none relative grid gap-8 pb-10 pt-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pb-12 [&>*]:pointer-events-auto"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: INTRO + 0.6 }}
         >
-          <div className="max-w-xl space-y-6">
-            <p className="text-balance text-xl leading-snug text-foreground/90 sm:text-2xl">
+          <div className="max-w-xl space-y-6 lg:max-w-[17rem] xl:max-w-xs">
+            <p className="text-balance text-xl leading-snug text-foreground/90 sm:text-2xl lg:text-xl">
               {profile.tagline}
             </p>
             <Roles />
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4 lg:flex-col lg:items-end">
             <Magnetic>
               <a
                 href="#work"
@@ -186,12 +206,12 @@ export function Hero() {
             </Magnetic>
           </div>
         </motion.div>
-      </motion.div>
+      </div>
 
       {/* Scroll cue */}
       <a
         href="#about"
-        className="absolute right-12 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 font-mono text-[10px] uppercase tracking-[0.35em] text-muted-foreground transition-colors hover:text-primary xl:flex"
+        className="absolute right-10 top-[30%] z-10 hidden -translate-y-1/2 flex-col items-center gap-4 font-mono text-[10px] uppercase tracking-[0.35em] text-muted-foreground transition-colors hover:text-primary xl:flex"
       >
         <span className="[writing-mode:vertical-rl]">Scroll down</span>
         <span className="block h-16 w-px animate-scroll-line bg-primary" />
