@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { contact, profile, socials } from "@/content/portfolio";
 import { submitContact } from "@/lib/contact.functions";
 import { contactSchema, type ContactInput } from "@/lib/contact.schema";
+import { forwardToInbox } from "@/lib/forward-to-inbox";
 import { cn } from "@/lib/utils";
 
 import { PlaceholderLink } from "./placeholder-link";
@@ -36,7 +37,14 @@ function ContactForm() {
   const send = useServerFn(submitContact);
 
   const mutation = useMutation({
-    mutationFn: (data: ContactInput) => send({ data }),
+    // Save the message and forward it to the owner's inbox; either one landing counts as sent.
+    mutationFn: async (data: ContactInput) => {
+      const [saved, forwarded] = await Promise.all([
+        send({ data }).catch(() => ({ ok: false as const })),
+        forwardToInbox(data),
+      ]);
+      return { ok: saved.ok || forwarded };
+    },
     onSuccess: (result) => {
       if (!result.ok) {
         toast.error("Your message couldn't be sent. Please try again.");

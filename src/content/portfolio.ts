@@ -174,4 +174,9 @@ export const socials: { name: string; url: string | null }[] = [
 export const contact = {
   heading: "HAVE AN IDEA? LET'S BUILD SOMETHING.",
   cta: "SEND ME A MESSAGE",
+  /**
+   * Web3Forms access key (web3forms.com): forwards each form message to the inbox it was
+   * created for. It is a public key, safe in the page. While null, messages are only saved.
+   */
+  web3formsAccessKey: null as string | null,
 };

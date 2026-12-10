@@ -37,3 +37,4 @@ use the editor.
 - Page-wide scroll motion (progress line, fixed backdrop) lives in `ambient.tsx`; the backdrop stays hidden over the hero and every piece stops for reduced motion. Why: the hero orb is left as is and motion never blocks reading.
 - The 3D orb (`orb.tsx`) is loaded with `React.lazy` inside `<ClientOnly>` and uses hex colours mirroring the CSS tokens. Why: Three.js is browser-only and cannot read oklch tokens.
 - Contact messages are saved by the `submitContact` server function with server credentials; the table has no visitor-facing policies. Why: visitors may write but never read submissions.
+- Contact messages are also forwarded to the owner's inbox from the browser by `forwardToInbox` (Web3Forms), in parallel with the save. Why: the free Web3Forms plan refuses server-side requests, and its access key is public by design.
