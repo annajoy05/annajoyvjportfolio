@@ -12,6 +12,9 @@ import { cn } from "@/lib/utils";
 import { PlaceholderLink } from "./placeholder-link";
 import { Magnetic, Reveal, SectionHeading } from "./motion";
 
+/** Opens a new Gmail message already addressed to the owner. */
+const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`;
+
 const empty: ContactInput = { name: "", email: "", subject: "", message: "" };
 type Errors = Partial<Record<keyof ContactInput, string>>;
 
@@ -163,7 +166,9 @@ export function Contact() {
                 <Mail className="size-3.5 text-primary" /> Email
               </p>
               <a
-                href={`mailto:${profile.email}`}
+                href={gmailCompose}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-3 inline-block break-all font-serif text-2xl italic underline decoration-primary/40 decoration-1 underline-offset-8 transition-colors hover:text-primary sm:text-3xl"
               >
                 {profile.email}

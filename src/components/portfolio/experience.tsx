@@ -74,7 +74,7 @@ export function EducationAndActivities() {
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
           <Reveal>
-            <h2 className="font-display text-5xl uppercase leading-none sm:text-6xl">Education</h2>
+            <h2 className="font-heading text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl">Education</h2>
           </Reveal>
           <ul className="mt-10">
             {education.map((e, i) => (
@@ -95,7 +95,7 @@ export function EducationAndActivities() {
 
         <div className="lg:col-span-5 lg:col-start-8">
           <Reveal>
-            <h2 className="font-display text-5xl uppercase leading-none sm:text-6xl">
+            <h2 className="font-heading text-3xl font-bold uppercase leading-tight tracking-tight sm:text-4xl">
               Achievements <span className="font-serif normal-case italic text-primary">&</span> activities
             </h2>
           </Reveal>

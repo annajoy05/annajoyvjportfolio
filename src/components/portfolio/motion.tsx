@@ -87,15 +87,15 @@ export function SectionHeading({
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const titleX = useTransform(scrollYProgress, [0, 1], [36, -36]);
-  const ghostY = useTransform(scrollYProgress, [0, 1], [110, -110]);
+  const titleX = useTransform(scrollYProgress, [0, 1], [18, -18]);
+  const ghostY = useTransform(scrollYProgress, [0, 1], [60, -60]);
 
   return (
     <div ref={ref} className={cn("relative", className)}>
       {/* Oversized outlined section number drifting behind the heading */}
       <motion.span
         aria-hidden="true"
-        className="text-outline pointer-events-none absolute -top-[0.3em] right-0 -z-10 select-none font-display text-[clamp(7rem,24vw,22rem)] leading-none opacity-20"
+        className="text-outline pointer-events-none absolute -top-[0.3em] right-0 -z-10 select-none font-display text-[clamp(5rem,13vw,11rem)] leading-none opacity-20"
         style={reduced ? {} : { y: ghostY }}
       >
         {index}
@@ -108,7 +108,7 @@ export function SectionHeading({
         </p>
       </Reveal>
       <motion.h2
-        className="font-display text-[clamp(3rem,9.5vw,9rem)] uppercase leading-[0.92] tracking-tight"
+        className="max-w-4xl font-heading text-[clamp(1.75rem,4vw,3.25rem)] font-bold uppercase leading-[1.08] tracking-tight"
         style={reduced ? {} : { x: titleX }}
       >
         <MaskText text={title} />
