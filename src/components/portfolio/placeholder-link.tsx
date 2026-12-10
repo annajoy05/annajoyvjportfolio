@@ -10,17 +10,15 @@ export function PlaceholderLink({
   name,
   className,
   children,
-  cursor,
 }: {
   url: string | null;
   name: string;
   className?: string;
   children: ReactNode;
-  cursor?: string;
 }) {
   if (url) {
     return (
-      <a href={url} target="_blank" rel="noreferrer" className={className} data-cursor={cursor}>
+      <a href={url} target="_blank" rel="noreferrer" className={className}>
         {children}
       </a>
     );
@@ -29,7 +27,6 @@ export function PlaceholderLink({
     <button
       type="button"
       className={className}
-      data-cursor={cursor}
       onClick={() => toast(`${name} link coming soon`)}
     >
       {children}

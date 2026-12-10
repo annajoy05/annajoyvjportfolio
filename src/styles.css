@@ -233,9 +233,6 @@
   .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
   .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 
-  /* Custom cursor replaces the native one on mouse devices */
-  html.has-cursor, html.has-cursor * { cursor: none !important; }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;

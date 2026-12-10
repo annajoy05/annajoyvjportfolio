@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/portfolio/about";
 import { ScrollBackdrop, ScrollProgress, VelocityBand } from "@/components/portfolio/ambient";
 import { Contact, Footer } from "@/components/portfolio/contact";
-import { Cursor } from "@/components/portfolio/cursor";
 import { EducationAndActivities, Experience } from "@/components/portfolio/experience";
 import { Hero } from "@/components/portfolio/hero";
 import { Nav } from "@/components/portfolio/nav";
@@ -51,7 +50,6 @@ function Index() {
       <SmoothScroll />
       <ScrollProgress />
       <ScrollBackdrop />
-      <Cursor />
       <a
         href="#about"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[95] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground"

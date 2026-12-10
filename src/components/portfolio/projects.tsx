@@ -175,7 +175,6 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
           <Tilt max={5}>
             <div
               className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-border sm:aspect-[16/10]"
-              data-cursor="View"
             >
               <div className="size-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]">
                 <Preview />
