@@ -167,7 +167,7 @@ export const achievements: string[] = [
 ];
 
 export const socials: { name: string; url: string | null }[] = [
-  { name: "LinkedIn", url: null },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/anna-joy-v-j/" },
   { name: "GitHub", url: null },
   { name: "Behance", url: null },
 ];
