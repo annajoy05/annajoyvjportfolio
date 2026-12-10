@@ -10,7 +10,7 @@ import { contactSchema, type ContactInput } from "@/lib/contact.schema";
 import { cn } from "@/lib/utils";
 
 import { PlaceholderLink } from "./placeholder-link";
-import { Magnetic, Marquee, Reveal, SectionHeading } from "./motion";
+import { Magnetic, Reveal, SectionHeading } from "./motion";
 
 const empty: ContactInput = { name: "", email: "", subject: "", message: "" };
 type Errors = Partial<Record<keyof ContactInput, string>>;
@@ -151,12 +151,12 @@ function ContactForm() {
 
 export function Contact() {
   return (
-    <section id="contact" className="relative overflow-hidden border-t border-border py-28 lg:py-44">
+    <section id="contact" className="relative overflow-hidden border-t border-border py-16 lg:py-24">
       <div aria-hidden="true" className="absolute -bottom-[30%] left-1/2 size-[70vw] -translate-x-1/2 animate-drift rounded-full bg-[radial-gradient(circle,var(--primary),transparent_60%)] opacity-[0.09] blur-3xl" />
       <div className="shell relative">
         <SectionHeading index="05" label="Contact" title={contact.heading} />
 
-        <div className="mt-16 grid gap-16 lg:mt-24 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-12">
           <Reveal className="space-y-10 lg:col-span-5">
             <div>
               <p className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
@@ -164,7 +164,7 @@ export function Contact() {
               </p>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-3 inline-block break-all font-serif text-4xl italic underline decoration-primary/40 decoration-1 underline-offset-8 transition-colors hover:text-primary sm:text-5xl"
+                className="mt-3 inline-block break-all font-serif text-2xl italic underline decoration-primary/40 decoration-1 underline-offset-8 transition-colors hover:text-primary sm:text-3xl"
               >
                 {profile.email}
               </a>
@@ -203,29 +203,9 @@ export function Contact() {
 }
 
 export function Footer() {
-  const words = contact.footerLine.split(". ").map((w) => w.replace(/\.$/, ""));
   return (
     <footer className="border-t border-border">
-      <p className="sr-only">{contact.footerLine}</p>
-      <Marquee duration={40} className="py-10 lg:py-14">
-        {words.concat(words).map((w, i) => (
-          <span key={i} className="flex items-center gap-10 px-5">
-            <span
-              className={cn(
-                "whitespace-nowrap font-display text-6xl uppercase leading-none sm:text-8xl lg:text-9xl",
-                i % 2 ? "text-outline" : "text-foreground",
-              )}
-            >
-              {w}.
-            </span>
-            <span className="size-4 rotate-45 bg-primary sm:size-6" />
-          </span>
-        ))}
-      </Marquee>
-      <div className="shell flex flex-wrap items-center justify-between gap-4 border-t border-border py-6 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-        <p>
-          © {new Date().getFullYear()} {profile.name}
-        </p>
+      <div className="shell flex justify-end py-5 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
         <a href="#top" className="flex items-center gap-2 transition-colors hover:text-primary">
           Back to top <ArrowUp className="size-3.5" />
         </a>

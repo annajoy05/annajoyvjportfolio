@@ -12,11 +12,11 @@ export function Experience() {
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="experience" className="relative py-28 lg:py-44">
+    <section id="experience" className="relative py-16 lg:py-24">
       <div className="shell">
         <SectionHeading index="04" label="Experience & leadership" title="WHERE I'VE BEEN." />
 
-        <ol ref={ref} className="relative mt-16 lg:mt-24 lg:ml-[16.666%]">
+        <ol ref={ref} className="relative mt-10 lg:mt-14 lg:ml-[16.666%]">
           <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-0 w-px bg-border" />
           <motion.span
             aria-hidden="true"
@@ -26,7 +26,7 @@ export function Experience() {
           {experience.map((item, i) => (
             <motion.li
               key={item.title}
-              className="group relative pb-14 pl-10 last:pb-0 sm:pl-16"
+              className="group relative pb-10 pl-10 last:pb-0 sm:pl-16"
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "0px 0px -18% 0px" }}
@@ -70,8 +70,8 @@ const icons: LucideIcon[] = [Trophy, Lightbulb, Database, Cloud, Code2];
 
 export function EducationAndActivities() {
   return (
-    <section id="more" className="relative border-t border-border py-24 lg:py-36">
-      <div className="shell grid gap-20 lg:grid-cols-12 lg:gap-12">
+    <section id="more" className="relative border-t border-border py-16 lg:py-24">
+      <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
           <Reveal>
             <h2 className="font-display text-5xl uppercase leading-none sm:text-6xl">Education</h2>

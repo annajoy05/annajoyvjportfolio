@@ -168,12 +168,10 @@ export const achievements: string[] = [
 
 export const socials: { name: string; url: string | null }[] = [
   { name: "LinkedIn", url: "https://www.linkedin.com/in/anna-joy-v-j/" },
-  { name: "GitHub", url: null },
-  { name: "Behance", url: null },
+  { name: "GitHub", url: "https://github.com/annajoy05" },
 ];
 
 export const contact = {
   heading: "HAVE AN IDEA? LET'S BUILD SOMETHING.",
   cta: "SEND ME A MESSAGE",
-  footerLine: "DESIGNED WITH CURIOSITY. BUILT WITH PURPOSE.",
 };

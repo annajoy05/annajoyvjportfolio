@@ -56,11 +56,11 @@ function ScrollText({ paragraphs }: { paragraphs: string[] }) {
 
 export function About() {
   return (
-    <section id="about" className="relative py-28 lg:py-44">
+    <section id="about" className="relative py-16 lg:py-24">
       <div className="shell">
         <SectionHeading index="01" label="About" title={about.heading} />
 
-        <div className="mt-16 grid gap-14 lg:mt-24 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-10">
           <ul
             aria-label="In a few words"
             className="flex flex-wrap content-start gap-x-4 gap-y-6 lg:col-span-4 lg:flex-col lg:items-start"

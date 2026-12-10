@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { MathUtils, type Group, type Mesh } from "three";
 
 // Three.js needs literal colours; these mirror --primary and --violet in src/styles.css.
-const LIME = "#c5f82a";
-const VIOLET = "#8f6bff";
+const PRIMARY = "#2fa8ee";
+const ACCENT = "#5fd3df";
 
 function Scene({ pointer }: { pointer: { x: number; y: number } }) {
   const group = useRef<Group>(null);
@@ -31,7 +31,7 @@ function Scene({ pointer }: { pointer: { x: number; y: number } }) {
       <mesh ref={blob}>
         <sphereGeometry args={[1.45, 128, 128]} />
         <MeshDistortMaterial
-          color="#d9d9e2"
+          color="#d6dee6"
           metalness={1}
           roughness={0.07}
           distort={0.42}
@@ -41,22 +41,22 @@ function Scene({ pointer }: { pointer: { x: number; y: number } }) {
       </mesh>
       <mesh ref={ring} rotation={[1.25, 0.25, 0]}>
         <torusGeometry args={[2.25, 0.008, 16, 200]} />
-        <meshBasicMaterial color={LIME} />
+        <meshBasicMaterial color={PRIMARY} />
       </mesh>
       <mesh ref={ring2} rotation={[1.9, -0.5, 0]}>
         <torusGeometry args={[2.6, 0.005, 16, 200]} />
-        <meshBasicMaterial color={VIOLET} transparent opacity={0.7} />
+        <meshBasicMaterial color={ACCENT} transparent opacity={0.7} />
       </mesh>
       <Environment resolution={256}>
-        <color attach="background" args={["#15121f"]} />
-        <Lightformer form="rect" intensity={0.9} color="#b9b4d6" position={[0, 0, 8]} scale={[14, 10, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={1.6} color={VIOLET} position={[-8, 3, -2]} scale={[8, 10, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={1.6} color={LIME} position={[8, -3, -2]} scale={[8, 6, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={7} color={LIME} position={[4, 3, 2]} scale={[5, 3, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={6} color={VIOLET} position={[-5, -1, 1]} scale={[4, 6, 1]} target={[0, 0, 0]} />
+        <color attach="background" args={["#0c1622"]} />
+        <Lightformer form="rect" intensity={0.9} color="#b4c8d8" position={[0, 0, 8]} scale={[14, 10, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={1.6} color={ACCENT} position={[-8, 3, -2]} scale={[8, 10, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={1.6} color={PRIMARY} position={[8, -3, -2]} scale={[8, 6, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={7} color={PRIMARY} position={[4, 3, 2]} scale={[5, 3, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={6} color={ACCENT} position={[-5, -1, 1]} scale={[4, 6, 1]} target={[0, 0, 0]} />
         <Lightformer form="ring" intensity={4} color="#ffffff" position={[0, 5, -3]} scale={4} target={[0, 0, 0]} />
         <Lightformer form="rect" intensity={2} color="#ffffff" position={[0, -4, 3]} scale={[8, 1, 1]} target={[0, 0, 0]} />
-        <Lightformer form="circle" intensity={3} color={VIOLET} position={[2, -2, -5]} scale={3} target={[0, 0, 0]} />
+        <Lightformer form="circle" intensity={3} color={ACCENT} position={[2, -2, -5]} scale={3} target={[0, 0, 0]} />
       </Environment>
     </group>
   );

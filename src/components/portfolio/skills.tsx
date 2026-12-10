@@ -77,11 +77,11 @@ export function Skills() {
   const current = skillGroups.find((g) => g.id === active) ?? skillGroups[0];
 
   return (
-    <section id="skills" className="relative py-28 lg:py-44">
+    <section id="skills" className="relative py-16 lg:py-24">
       <div className="shell">
         <SectionHeading index="03" label="Skills" title="MY CREATIVE TOOLKIT." />
 
-        <div className="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:items-center">
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-center">
           <ul className="lg:col-span-6">
             {skillGroups.map((group, gi) => {
               const isActive = group.id === active;

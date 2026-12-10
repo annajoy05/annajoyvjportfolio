@@ -238,10 +238,10 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
 
 export function Projects() {
   return (
-    <section id="work" className="relative py-28 lg:py-44">
+    <section id="work" className="relative py-16 lg:py-24">
       <div className="shell">
         <SectionHeading index="02" label="Selected projects" title="THINGS I'VE BUILT." />
-        <div className="mt-20 space-y-24 lg:mt-28 lg:space-y-40">
+        <div className="mt-12 space-y-16 lg:mt-16 lg:space-y-24">
           {projects.map((p, i) => (
             <ProjectRow key={p.id} project={p} flip={i % 2 === 1} />
           ))}

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { About } from "@/components/portfolio/about";
-import { ScrollBackdrop, ScrollProgress, VelocityBand } from "@/components/portfolio/ambient";
+import { ScrollBackdrop, ScrollProgress } from "@/components/portfolio/ambient";
 import { Contact, Footer } from "@/components/portfolio/contact";
 import { EducationAndActivities, Experience } from "@/components/portfolio/experience";
 import { Hero } from "@/components/portfolio/hero";
@@ -9,7 +9,6 @@ import { Nav } from "@/components/portfolio/nav";
 import { Projects } from "@/components/portfolio/projects";
 import { Skills } from "@/components/portfolio/skills";
 import { SmoothScroll } from "@/components/portfolio/smooth-scroll";
-import { projects, skillGroups } from "@/content/portfolio";
 
 const title = "Anna Joy V J | Creative Designer, UI/UX Designer & Python Developer";
 const description =
@@ -30,10 +29,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-// Words for the moving bands come from the content file, so they follow its edits.
-const projectWords = projects.map((p) => p.title);
-const skillWords = skillGroups.flatMap((g) => g.skills.slice(0, 1));
 
 function Index() {
   return (
@@ -60,10 +55,8 @@ function Index() {
       <main className="relative z-10">
         <Hero />
         <About />
-        <VelocityBand items={projectWords} />
         <Projects />
         <Skills />
-        <VelocityBand items={skillWords} reverse />
         <Experience />
         <EducationAndActivities />
         <Contact />
