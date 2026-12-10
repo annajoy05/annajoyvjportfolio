@@ -178,5 +178,5 @@ export const contact = {
    * Web3Forms access key (web3forms.com): forwards each form message to the inbox it was
    * created for. It is a public key, safe in the page. While null, messages are only saved.
    */
-  web3formsAccessKey: null as string | null,
+  web3formsAccessKey: "374fbac7-312b-457a-a8b8-52f5f2f82094" as string | null,
 };
